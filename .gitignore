@@ -1,98 +1,40 @@
-# =====================================
-# ENVIRONMENT VARIABLES & SECRETS
-# =====================================
+
+# Environment files and secrets
 .env
 .env.*
 !.env.example
 !.env.sample
 
-client/.env
-client/.env.*
-!client/.env.example
-
-server/.env
-server/.env.*
-!server/.env.example
-
-# Firebase Admin Credentials
-serviceAccountKey.json
-service-accound.json
-serviceAccount*.json
-firebase-adminsdk-*.json
+# Firebase credentials
+server/service-account.json
+server/serviceAccountKey.json
+server/serviceAccount*.json
+server/firebase-adminsdk-*.json
 *firebase-adminsdk*.json
 
-# Private Keys and Certificates
-*.pem
-*.key
-*.p12
-*.pfx
-*.crt
-
-# =====================================
-# DEPENDENCIES
-# =====================================
+# Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
 
-# =====================================
-# BUILD FILES
-# =====================================
+# Build output
 dist/
 build/
-client/dist/
-client/build/
-server/dist/
 
-# =====================================
-# FIREBASE LOCAL FILES
-# =====================================
+# Firebase local files
 .firebase/
 firebase-debug.log
 firestore-debug.log
-ui-debug.log
 
-# =====================================
-# LOGS
-# =====================================
+# Logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
 
-# =====================================
-# TESTING & COVERAGE
-# =====================================
-coverage/
-.nyc_output/
+# Private financial data
+private-data/
+bank-statements/
+personal-statements/
+user-uploads/
 
-# =====================================
-# OPERATING SYSTEM
-# =====================================
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# =====================================
-# IDE SETTINGS
-# =====================================
+# IDE and OS files
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# =====================================
-# LOCAL DATABASES & BACKUPS
-# =====================================
-*.sqlite
-*.sqlite3
-*.db
-*.bak
-
-# =====================================
-# PRIVATE FINANCIAL DATA
-# =====================================
-private-data/
-personal-statements/
-bank-statements/
-user-uploads/
+.DS_Store
+Thumbs.db

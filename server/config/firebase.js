@@ -1,16 +1,38 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import dotenv from 'dotenv';
 import { initializeApp, cert, applicationDefault, getApps } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+
+dotenv.config({ path: new URL('../.env', import.meta.url), quiet: true });
 
 let db = null;
 let isFirebaseConnected = false;
 let hasAttemptedInit = false;
 
 function resolveCredential() {
+  const projectId = process.env.FIREBASE_PROJECT_ID;
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY;
+
+  if (projectId && clientEmail && privateKey) {
+    return {
+      credential: cert({
+        projectId,
+        clientEmail,
+        privateKey: privateKey.replace(/\\n/g, '\n'),
+      }),
+      projectId,
+    };
+  }
+
   const inlineJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (inlineJson) {
-    return cert(JSON.parse(inlineJson));
+    const parsed = JSON.parse(inlineJson);
+    return {
+      credential: cert(parsed),
+      projectId: projectId || parsed.project_id,
+    };
   }
 
   const keyPath =
@@ -19,13 +41,19 @@ function resolveCredential() {
   if (keyPath) {
     const resolvedPath = path.isAbsolute(keyPath) ? keyPath : path.resolve(process.cwd(), keyPath);
     if (fs.existsSync(resolvedPath)) {
-      const raw = fs.readFileSync(resolvedPath, 'utf-8');
-      return cert(JSON.parse(raw));
+      const parsed = JSON.parse(fs.readFileSync(resolvedPath, 'utf-8'));
+      return {
+        credential: cert(parsed),
+        projectId: projectId || parsed.project_id,
+      };
     }
   }
 
-  if (process.env.FIREBASE_USE_ADC === 'true' && process.env.FIREBASE_PROJECT_ID) {
-    return applicationDefault();
+  if (process.env.FIREBASE_USE_ADC === 'true' && projectId) {
+    return {
+      credential: applicationDefault(),
+      projectId,
+    };
   }
 
   return null;
@@ -38,8 +66,8 @@ export function initFirebase() {
   hasAttemptedInit = true;
 
   try {
-    const credential = resolveCredential();
-    if (!credential) {
+    const resolved = resolveCredential();
+    if (!resolved) {
       console.info(
         '[RupeeWise Server] Firebase credentials not configured; running with local scenarios & seeded in-memory stats store.'
       );
@@ -50,8 +78,8 @@ export function initFirebase() {
       getApps().length > 0
         ? getApps()[0]
         : initializeApp({
-            credential,
-            projectId: process.env.FIREBASE_PROJECT_ID,
+            credential: resolved.credential,
+            projectId: resolved.projectId,
           });
 
     db = getFirestore(app);

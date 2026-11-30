@@ -33,15 +33,16 @@ cd ../client && npm install
 
 ### 2. Optional: Configure Firebase Firestore
 
-By default, the backend runs cleanly out of the box with `server/data/scenarios.json` and 15 seeded baseline runs in memory. To connect a live Cloud Firestore database, create `server/.env` with one of the following:
+By default, the backend runs cleanly out of the box with `server/data/scenarios.json` and 15 seeded baseline runs in memory. To connect a live Cloud Firestore database, copy `server/.env.example` to `server/.env` and set your credentials (never commit `server/.env`):
 
 ```env
 PORT=5000
 FIREBASE_PROJECT_ID=your-firebase-project-id
-FIREBASE_SERVICE_ACCOUNT_PATH=./serviceAccountKey.json
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-firebase-project-id.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ```
 
-*(Alternatively, set `FIREBASE_SERVICE_ACCOUNT_JSON` with the raw JSON string.)*
+*(Alternatively, set `FIREBASE_SERVICE_ACCOUNT_JSON` or `FIREBASE_SERVICE_ACCOUNT_PATH` pointing to an untracked key file.)*
 
 ### 3. Run Development Servers
 
