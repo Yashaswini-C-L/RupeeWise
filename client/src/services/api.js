@@ -1,11 +1,17 @@
 import { FINANCIAL_RATES } from '@shared/financialConstants.js';
-import { projectOneYearOutcome } from '@shared/financialCalculations.js';
+import { calculateOneYearProjection } from '@shared/financialCalculations.js';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  '/api'
+).replace(/\/$/, '');
 const LOCAL_RUNS_STORAGE_KEY = 'rupeewise_local_runs_v1';
 
 const FALLBACK_STATS_BASELINE = {
   totalRuns: 15,
+  demoRuns: 15,
+  userRuns: 0,
   scamFallenCount: 9,
   scamFallenPercent: 60,
   minimumDueTrapCount: 7,
@@ -31,6 +37,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = FINANCIAL_RATES.A
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error('Non-JSON API response');
     }
 
     return await response.json();
@@ -76,8 +87,16 @@ export async function simulateOneYear(payload) {
     });
     return { ...data, usedFallback: false };
   } catch {
-    const fallbackProjection = projectOneYearOutcome(payload);
-    return { ...fallbackProjection, usedFallback: true };
+    const fallbackProjection = calculateOneYearProjection(payload);
+    return {
+      ...fallbackProjection,
+      projectedOneYearNet: fallbackProjection.yourPath.projectedOneYearNet,
+      totalInterestPaid: fallbackProjection.yourPath.creditInterestPaid,
+      totalInterestEarned: fallbackProjection.yourPath.savingsInterestEarned,
+      scamLoss: fallbackProjection.yourPath.scamLoss,
+      optimalComparison: fallbackProjection.optimalPath,
+      usedFallback: true,
+    };
   }
 }
 
@@ -111,6 +130,8 @@ export async function submitResults(payload) {
     const localRecord = {
       runId: `offline-${Date.now()}`,
       ...payload,
+      isSeeded: false,
+      recordType: 'user_run',
       createdAt: new Date().toISOString(),
       source: 'local-storage',
     };
@@ -133,6 +154,7 @@ export async function fetchPeerStats() {
 
     return {
       ...FALLBACK_STATS_BASELINE,
+      userRuns: localRuns.length,
       totalRuns,
       scamFallenCount,
       scamFallenPercent: Math.round((scamFallenCount / totalRuns) * 100),

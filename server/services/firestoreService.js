@@ -1,11 +1,22 @@
 import fs from 'node:fs';
 import { getDb } from '../config/firebase.js';
-import { PERSONAS } from '../../shared/financialConstants.js';
+import { FINANCIAL_RATES, PERSONAS } from '../../shared/financialConstants.js';
+import { clamp } from '../../shared/financialCalculations.js';
 
+const SCENARIO_SCHEMA_VERSION = 2;
+const FIRESTORE_OP_TIMEOUT_MS = 3500;
 const scenariosPath = new URL('../data/scenarios.json', import.meta.url);
 const bundledScenarios = JSON.parse(fs.readFileSync(scenariosPath, 'utf-8'));
 
-// 15 realistic baseline runs matching SRS Section 6 schema & Hour 4 stage seeding
+function withFirestoreTimeout(promise, ms = FIRESTORE_OP_TIMEOUT_MS) {
+  let timer;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Firestore request timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
+}
+
+// 15 realistic baseline demonstration runs clearly tagged (`isSeeded: true`)
 const SEED_SIMULATION_RUNS = [
   {
     runId: 'seed-01',
@@ -17,6 +28,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T08:15:00.000Z',
   },
   {
@@ -24,11 +37,13 @@ const SEED_SIMULATION_RUNS = [
     persona: 'College Hosteller',
     startingWallet: 10000,
     finalWallet: 250,
-    projectedOneYearNet: 32007,
+    projectedOneYearNet: 31851,
     finalCreditScore: 775,
     safetyScore: 100,
     scamFallen: false,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T08:25:00.000Z',
   },
   {
@@ -41,6 +56,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T08:40:00.000Z',
   },
   {
@@ -53,6 +70,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T09:00:00.000Z',
   },
   {
@@ -60,11 +79,13 @@ const SEED_SIMULATION_RUNS = [
     persona: 'First-Job Intern',
     startingWallet: 20000,
     finalWallet: 10250,
-    projectedOneYearNet: 42007,
+    projectedOneYearNet: 41851,
     finalCreditScore: 775,
     safetyScore: 100,
     scamFallen: false,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T09:10:00.000Z',
   },
   {
@@ -77,6 +98,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 50,
     scamFallen: true,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T09:22:00.000Z',
   },
   {
@@ -89,6 +112,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T09:35:00.000Z',
   },
   {
@@ -101,6 +126,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T09:50:00.000Z',
   },
   {
@@ -113,6 +140,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 100,
     scamFallen: false,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T10:05:00.000Z',
   },
   {
@@ -125,6 +154,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T10:20:00.000Z',
   },
   {
@@ -137,6 +168,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 90,
     scamFallen: false,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T10:32:00.000Z',
   },
   {
@@ -149,6 +182,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T10:45:00.000Z',
   },
   {
@@ -161,6 +196,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 100,
     scamFallen: false,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T11:00:00.000Z',
   },
   {
@@ -173,6 +210,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 50,
     scamFallen: true,
     minimumDueTrap: false,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T11:15:00.000Z',
   },
   {
@@ -185,6 +224,8 @@ const SEED_SIMULATION_RUNS = [
     safetyScore: 40,
     scamFallen: true,
     minimumDueTrap: true,
+    isSeeded: true,
+    recordType: 'demo_seed',
     createdAt: '2026-11-30T11:30:00.000Z',
   },
 ];
@@ -204,28 +245,37 @@ export async function getScenariosByPersona(personaInput = 'hosteller') {
   if (db && isFirebaseConnected) {
     try {
       const docRef = db.collection('scenarios').doc(personaKey);
-      const snapshot = await docRef.get();
+      const snapshot = await withFirestoreTimeout(docRef.get());
+      const data = snapshot.exists ? snapshot.data() : null;
 
-      if (snapshot.exists && Array.isArray(snapshot.data()?.cards)) {
+      if (
+        data &&
+        data.schemaVersion === SCENARIO_SCHEMA_VERSION &&
+        Array.isArray(data.cards) &&
+        data.cards.length > 0
+      ) {
         return {
           persona: personaKey,
-          scenarios: snapshot.data().cards,
+          scenarios: data.cards,
           source: 'firestore',
         };
       }
 
-      // Auto-seed scenarios collection if empty
+      // Auto-seed or refresh scenarios collection to aligned schemaVersion
       const cards = bundledScenarios[personaKey] || bundledScenarios.hosteller;
-      await docRef.set({
-        persona: personaKey,
-        cards,
-        updatedAt: new Date().toISOString(),
-      });
+      await withFirestoreTimeout(
+        docRef.set({
+          persona: personaKey,
+          schemaVersion: SCENARIO_SCHEMA_VERSION,
+          cards,
+          updatedAt: new Date().toISOString(),
+        })
+      );
 
       return {
         persona: personaKey,
         scenarios: cards,
-        source: 'firestore-seeded',
+        source: snapshot.exists ? 'firestore-updated' : 'firestore-seeded',
       };
     } catch (error) {
       console.warn('[FirestoreService] Failed reading scenarios from Firestore:', error.message);
@@ -259,10 +309,20 @@ export async function saveSimulationRun(payload) {
     startingWallet: personaConfig.startingWallet,
     finalWallet: Math.round(Number(payload.finalWallet) || 0),
     projectedOneYearNet: Math.round(Number(payload.projectedOneYearNet) || 0),
-    finalCreditScore: Math.round(Number(payload.creditScore ?? payload.finalCreditScore) || 720),
-    safetyScore: Math.round(Number(payload.safetyScore) || 100),
+    finalCreditScore: clamp(
+      Math.round(Number(payload.creditScore ?? payload.finalCreditScore) || 720),
+      FINANCIAL_RATES.CREDIT_SCORE_MIN,
+      FINANCIAL_RATES.CREDIT_SCORE_MAX
+    ),
+    safetyScore: clamp(
+      Math.round(Number(payload.safetyScore) || 100),
+      FINANCIAL_RATES.SAFETY_SCORE_MIN,
+      FINANCIAL_RATES.SAFETY_SCORE_MAX
+    ),
     scamFallen,
     minimumDueTrap,
+    isSeeded: false,
+    recordType: 'user_run',
     createdAt: new Date().toISOString(),
   };
 
@@ -272,7 +332,7 @@ export async function saveSimulationRun(payload) {
       const colRef = db.collection('simulation_runs');
       const docRef = colRef.doc();
       const fullDoc = { runId: docRef.id, ...record };
-      await docRef.set(fullDoc);
+      await withFirestoreTimeout(docRef.set(fullDoc));
       return { ...fullDoc, source: 'firestore' };
     } catch (error) {
       console.warn('[FirestoreService] Failed saving simulation run to Firestore:', error.message);
@@ -287,12 +347,16 @@ export async function saveSimulationRun(payload) {
   return { ...memoryDoc, source: 'memory' };
 }
 
-function computeStatsFromRuns(runs) {
+export function computeStatsFromRuns(runs = []) {
   const totalRuns = runs.length;
   if (totalRuns === 0) {
     return {
       totalRuns: 0,
+      demoRuns: 0,
+      userRuns: 0,
+      scamFallenCount: 0,
       scamFallenPercent: 0,
+      minimumDueTrapCount: 0,
       minimumDueTrapPercent: 0,
       averageOneYearNetWorth: 0,
       averageCreditScore: 720,
@@ -300,6 +364,10 @@ function computeStatsFromRuns(runs) {
     };
   }
 
+  const demoRuns = runs.filter(
+    (r) => Boolean(r.isSeeded) || String(r.runId || '').startsWith('seed-')
+  ).length;
+  const userRuns = totalRuns - demoRuns;
   const scamFallenCount = runs.filter((r) => Boolean(r.scamFallen)).length;
   const minimumDueCount = runs.filter((r) => Boolean(r.minimumDueTrap)).length;
   const totalNet = runs.reduce((sum, r) => sum + (Number(r.projectedOneYearNet) || 0), 0);
@@ -308,6 +376,8 @@ function computeStatsFromRuns(runs) {
 
   return {
     totalRuns,
+    demoRuns,
+    userRuns,
     scamFallenCount,
     scamFallenPercent: Math.round((scamFallenCount / totalRuns) * 100),
     minimumDueTrapCount: minimumDueCount,
@@ -324,7 +394,7 @@ export async function getAggregatedStats() {
   if (db && isFirebaseConnected) {
     try {
       const colRef = db.collection('simulation_runs');
-      let snapshot = await colRef.get();
+      let snapshot = await withFirestoreTimeout(colRef.get());
 
       if (snapshot.empty) {
         const batch = db.batch();
@@ -332,8 +402,8 @@ export async function getAggregatedStats() {
           const ref = colRef.doc(seedRun.runId);
           batch.set(ref, seedRun);
         });
-        await batch.commit();
-        snapshot = await colRef.get();
+        await withFirestoreTimeout(batch.commit());
+        snapshot = await withFirestoreTimeout(colRef.get());
       }
 
       const runs = snapshot.docs.map((doc) => doc.data());

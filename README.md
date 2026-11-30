@@ -1,72 +1,146 @@
-# RupeeWise: Survive Your First Paycheck
+# RupeeWise — Survive Your First Paycheck
 
-An interactive 30-day financial literacy and digital payment safety simulator website built for young adults, college students, and first-time earners.
+> **An Interactive 30-Day Financial Literacy & Digital Payment Safety Simulator**  
+> Learn interest, budgeting, credit management, and UPI scam safety through real-world decisions and a 12-month compounding consequence engine—in plain English.
 
-## Key Features
+---
 
-- **Persona Initialization & Live HUD:** Choose between **College Hosteller** (₹10,000 allowance, ₹15,000 credit limit) and **First-Job Intern** (₹20,000 stipend, ₹30,000 credit limit) with live Wallet Cash, Credit Score (300–900), and Safety Shield (0%–100%) meters.
-- **5-Day Core Financial Cycle (Days 3–27):** Interactive phone-notification cards covering Budgeting (50-30-20 Rule), UPI QR Scam Safety, Credit Card Minimum Due vs. Full Payment (~42% APR), Compounding SIPs (10% p.a.), and Emergency Resilience.
-- **Fast-Forward 1 Year Engine:** Projects 12-month compounding outcomes comparing **Your 1-Year Path** against the **Optimal Smart Path**, including **National Cybercrime Helpline 1930** recovery guidance if a UPI scam occurred.
-- **Contextual Jargon Buster Drawer:** Dotted Warm Marigold (`#E09F3E`) triggers open a bottom sheet (mobile) or side drawer (desktop) with plain-English explanations (≤30 words) and relatable everyday analogies.
-- **Interactive ‘What-If’ Money Sandbox:** Real-time sliders for Monthly SIP savings (₹500–₹10,000 over 1–5 years) and Unpaid Credit Card Minimum Due traps (₹1,000–₹50,000 at 3.5%/month).
-- **Resilient Backend & Offline Fallback:** Express + Firebase Firestore API (`scenarios`, `simulation_runs`) with automatic 2,000ms timeout fallback to bundled JSON and local calculation helpers.
+## Overview
+
+Traditional financial literacy tools rely on passive reading and dense jargon, leaving students and first-time earners vulnerable to credit card minimum-due traps and digital payment scams. **RupeeWise** turns personal finance into an active, 60-second simulation:
+
+1. **Choose a Persona:** Start as a **College Hosteller** (`₹10,000` monthly allowance, `₹15,000` credit limit) or a **First-Job Intern** (`₹20,000` monthly stipend, `₹30,000` credit limit).
+2. **Navigate 30 Simulated Days:** Make real-world choices across **5 key scenarios** (Budgeting, UPI QR Scam Safety, Credit Card Minimum Due, Compound Savings/SIP, and Emergency Resilience).
+3. **Track Live Financial Health:** Watch **Wallet Cash (`₹`)**, **Credit Score (`300–900`)**, and **Safety Shield (`0%–100%`)** update dynamically in a persistent HUD.
+4. **Fast-Forward 1 Year:** Visualize the 12-month compounding impact of your decisions side-by-side against an **Optimal Smart Path**, complete with National Cybercrime Helpline (`1930`) recovery steps if scammed.
+5. **Explore the "What-If" Money Sandbox & Jargon Buster:** Experiment with interactive savings (`10% p.a.`) and credit card debt (`3.5%/mo` / `~42% APR`) sliders, and tap any highlighted financial term (`APR`, `Minimum Due`, `UPI Collect Request`, `CIBIL Utilization`, `Compounding`, `Emergency Fund`, `SIP`, `RD`) for an under-30-word plain-English explanation.
+
+---
+
+## Tech Stack & Approved Toolchain
+
+- **Frontend:** React.js (`.js`), Tailwind CSS, React Context API (`GameContext.js`), Vite
+- **Backend:** Node.js, Express.js REST API
+- **Database & Hosting:** Firebase Firestore (Firebase Admin SDK) & Firebase Hosting
+- **Design & Workflow Tools:** Google Stitch (UI wireframing), Google Antigravity IDE (development & viewport QA), Google AI Studio (plain-English scenario & jargon content)
+
+---
+
+## Visual Identity (Editorial Passbook Palette)
+
+| Role                | Color Name          | Hex       |
+| :------------------ | :------------------ | :-------- |
+| Primary Canvas      | Warm Parchment      | `#F8F6F1` |
+| Card Surface        | Crisp Ivory         | `#FFFFFF` |
+| Primary Brand / CTA | Deep Forest Emerald | `#134E4A` |
+| Risk & Scam Alert   | Terracotta Coral    | `#D95D39` |
+| Jargon & Highlights | Warm Marigold       | `#E09F3E` |
+| Primary Text        | Charcoal Ink        | `#1C1917` |
+| Secondary Text      | Warm Slate          | `#57534E` |
+| Border              | Warm Sand           | `#E5E0D8` |
+
+---
 
 ## Project Structure
 
 ```text
-rupeewise/
-├── client/          # React (.js) + Tailwind CSS website (Vite)
-├── server/          # Node.js + Express REST API + Firebase Admin SDK
-├── shared/          # Shared financial constants & compounding math
-├── .gitignore
-└── README.md
+RupeeWise/
+├── client/                     # React + Tailwind frontend
+│   ├── public/
+│   │   └── scenarios.json      # Offline fallback scenario dataset
+│   └── src/
+│       ├── components/
+│       │   ├── common/         # Navbar, LiveHud, Footer
+│       │   ├── dashboard/      # HealthGauge, DecisionLedger
+│       │   ├── jargon/         # JargonDrawer (bottom-sheet / side-drawer)
+│       │   ├── results/        # YearComparisonBars, PathBreakdownCards, ScamRecoveryCard, PeerStatsGrid
+│       │   ├── sandbox/        # SavingsSliderCard, DebtTrapSliderCard
+│       │   └── simulation/     # ScenarioCard, ScenarioTimeline, ConsequenceFeedback, JargonText
+│       ├── context/
+│       │   └── GameContext.js  # Shared simulation state & actions
+│       ├── pages/              # Home, Dashboard, Simulation, Sandbox, Results
+│       └── services/
+│           └── api.js          # REST client with 2,000ms offline fallback
+├── server/                     # Node.js + Express + Firebase backend
+│   ├── config/
+│   │   └── firebase.js         # Firebase Admin initialization
+│   ├── controllers/            # Scenario, Simulation, Results & Stats controllers
+│   ├── data/
+│   │   └── scenarios.json      # Server-side scenario definitions
+│   ├── routes/
+│   │   └── apiRoutes.js        # /api endpoints
+│   ├── services/
+│   │   └── firestoreService.js # Firestore read/write & seeded stats
+│   ├── app.js
+│   └── server.js
+└── shared/                     # Shared financial constants & pure math functions
+    ├── financialCalculations.js
+    ├── financialConstants.js
+    └── validateCalculations.js
 ```
 
-## Getting Started
+---
 
-### 1. Install Dependencies
+## Local Setup & Running Instructions
+
+### Prerequisites
+
+- Node.js (`v18+`) and `npm`
+- A Firebase project with Cloud Firestore enabled
+
+### 1. Clone the Repository
 
 ```bash
-cd server && npm install
-cd ../client && npm install
+git clone <your-repo-url>
+cd RupeeWise
 ```
 
-### 2. Optional: Configure Firebase Firestore
-
-By default, the backend runs cleanly out of the box with `server/data/scenarios.json` and 15 seeded baseline runs in memory. To connect a live Cloud Firestore database, copy `server/.env.example` to `server/.env` and set your credentials (never commit `server/.env`):
-
-```env
-PORT=5000
-FIREBASE_PROJECT_ID=your-firebase-project-id
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@your-firebase-project-id.iam.gserviceaccount.com
-FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-```
-
-*(Alternatively, set `FIREBASE_SERVICE_ACCOUNT_JSON` or `FIREBASE_SERVICE_ACCOUNT_PATH` pointing to an untracked key file.)*
-
-### 3. Run Development Servers
-
-Start the Express API server (`http://localhost:5000`):
+### 2. Configure & Start the Backend (`server/`)
 
 ```bash
 cd server
-npm run dev
+npm install
+cp .env.example .env
 ```
 
-Start the React + Tailwind frontend (`http://localhost:3000`, proxying `/api` to port `5000`):
+Add your Firebase Admin credentials (or path to `service-account.json`) inside `server/.env`, then start the Express server on port `5000`:
+
+```bash
+npm start
+```
+
+### 3. Start the Frontend (`client/`)
+
+Open a second terminal:
 
 ```bash
 cd client
+npm install
 npm run dev
 ```
 
+Open **`http://localhost:3000`** (or the Vite port printed in your terminal).
+
+### 4. Run Financial Math Validation Tests
+
+```bash
+node shared/validateCalculations.js
+```
+
+---
+
 ## REST API Endpoints
 
-- `GET /api/scenarios?persona=hosteller|intern` — Fetches the 5 ordered scenarios (Day 3 to Day 27).
-- `POST /api/simulate/year` — Computes 12-month projected net worth and optimal comparison path.
-- `POST /api/results` — Saves anonymized simulation metrics to `simulation_runs`.
-- `GET /api/stats` — Returns live community benchmarks (UPI scam rate, Minimum Due rate, average 1-year net worth).
+| Method | Endpoint                           | Description                                                                                       |
+| :----- | :--------------------------------- | :------------------------------------------------------------------------------------------------ |
+| `GET`  | `/api/health`                      | Server health check                                                                               |
+| `GET`  | `/api/scenarios?persona=hosteller` | Fetch the 5 ordered 30-day scenarios (`hosteller` or `intern`)                                    |
+| `POST` | `/api/simulate/year`               | Compute 12-month compounding savings, credit debt, scam loss & Smart Path comparison              |
+| `POST` | `/api/results`                     | Persist an anonymized simulation summary to Firestore `simulation_runs`                           |
+| `GET`  | `/api/stats`                       | Retrieve aggregated community statistics (scam rate, minimum-due trap rate, avg 1-year net worth) |
 
-## Disclaimer
+---
 
-RupeeWise is an educational simulation tool and does not constitute certified financial, tax, or investment advice.
+## Educational Disclaimer
+
+_RupeeWise is an educational financial literacy simulation built for learning purposes. Credit score changes, interest projections, and investment returns modeled in this application are simplified educational approximations and do not represent official CIBIL scores or certified financial advice._

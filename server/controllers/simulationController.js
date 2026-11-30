@@ -1,4 +1,10 @@
-import { projectOneYearOutcome } from '../../shared/financialCalculations.js';
+import { calculateOneYearProjection } from '../../shared/financialCalculations.js';
+
+function isFiniteInput(value) {
+  if (value === undefined || value === null) return true;
+  const num = Number(value);
+  return Number.isFinite(num);
+}
 
 export function simulateYear(req, res, next) {
   try {
@@ -10,16 +16,29 @@ export function simulateYear(req, res, next) {
       scamFallen = false,
     } = req.body || {};
 
-    const projection = projectOneYearOutcome({
+    if (!isFiniteInput(wallet) || !isFiniteInput(creditDebt) || !isFiniteInput(monthlySip)) {
+      return res.status(400).json({
+        error: 'Invalid numeric fields: wallet, creditDebt, and monthlySip must be finite numbers.',
+      });
+    }
+
+    const projection = calculateOneYearProjection({
       persona,
-      wallet,
-      creditDebt,
-      monthlySip,
-      scamFallen,
+      wallet: Number(wallet) || 0,
+      creditDebt: Math.max(0, Number(creditDebt) || 0),
+      monthlySip: Math.max(0, Number(monthlySip) || 0),
+      scamFallen: Boolean(scamFallen),
     });
 
-    res.status(200).json(projection);
+    return res.status(200).json({
+      ...projection,
+      projectedOneYearNet: projection.yourPath.projectedOneYearNet,
+      totalInterestPaid: projection.yourPath.creditInterestPaid,
+      totalInterestEarned: projection.yourPath.savingsInterestEarned,
+      scamLoss: projection.yourPath.scamLoss,
+      optimalComparison: projection.optimalPath,
+    });
   } catch (error) {
-    next(error);
+    return next(error);
   }
 }
