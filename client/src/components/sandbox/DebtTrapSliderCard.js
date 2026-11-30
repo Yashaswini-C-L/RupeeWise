@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, CreditCard } from 'lucide-react';
-import { calculateMinimumDueTrap } from '@shared/financialCalculations.js';
+import { calculateCreditDebt } from '@shared/financialCalculations.js';
 import { useGame } from '../../context/GameContext.js';
 import { formatRupees } from '../../utils/formatCurrency.js';
 
@@ -8,7 +8,7 @@ export default function DebtTrapSliderCard() {
   const [unpaidBalance, setUnpaidBalance] = useState(10000);
   const { openJargon } = useGame();
 
-  const trap = useMemo(() => calculateMinimumDueTrap(unpaidBalance, 12), [unpaidBalance]);
+  const trap = useMemo(() => calculateCreditDebt(unpaidBalance, 12), [unpaidBalance]);
 
   const paidPercent = Math.min(
     100,
@@ -42,7 +42,7 @@ export default function DebtTrapSliderCard() {
           <button
             type="button"
             onClick={() => openJargon('APR')}
-            className="px-2.5 py-1 rounded-full bg-[#FEF2EE] text-[#B43E1B] border border-[#D95D39]/30 text-xs font-mono font-bold hover:bg-[#D95D39]/20"
+            className="px-2.5 py-1 rounded-full bg-[#FEF2EE] text-[#B43E1B] border border-[#D95D39]/30 text-xs font-mono font-bold hover:bg-[#D95D39]/20 whitespace-nowrap shrink-0"
           >
             3.5% / mo
           </button>

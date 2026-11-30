@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { PiggyBank, TrendingUp } from 'lucide-react';
-import { calculateRecurringSavings } from '@shared/financialCalculations.js';
+import { calculateSavingsFutureValue } from '@shared/financialCalculations.js';
 import { FINANCIAL_RATES } from '@shared/financialConstants.js';
 import { useGame } from '../../context/GameContext.js';
 import { formatRupees } from '../../utils/formatCurrency.js';
@@ -12,11 +12,11 @@ export default function SavingsSliderCard() {
 
   const result = useMemo(
     () =>
-      calculateRecurringSavings(
+      calculateSavingsFutureValue({
         monthlySip,
-        years * 12,
-        FINANCIAL_RATES.SAVINGS_ANNUAL_RATE
-      ),
+        years,
+        annualRate: FINANCIAL_RATES.SAVINGS_ANNUAL_RATE,
+      }),
     [monthlySip, years]
   );
 
@@ -51,7 +51,7 @@ export default function SavingsSliderCard() {
               </button>
             </h2>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-[#EBF5F3] text-[#134E4A] text-xs font-mono font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#EBF5F3] text-[#134E4A] text-xs font-mono font-bold whitespace-nowrap shrink-0">
             +10% p.a.
           </span>
         </div>
