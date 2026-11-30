@@ -57,7 +57,7 @@ export default function JargonDrawer() {
             type="button"
             onClick={closeJargon}
             aria-label="Close Jargon Buster"
-            className="w-10 h-10 rounded-full flex items-center justify-center text-[#57534E] hover:bg-[#E5E0D8]/60 hover:text-[#1C1917]"
+            className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full flex items-center justify-center text-[#57534E] hover:bg-[#E5E0D8]/60 hover:text-[#1C1917]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -95,7 +95,7 @@ export default function JargonDrawer() {
                     key={item.id}
                     type="button"
                     onClick={() => openJargon(item)}
-                    className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors min-h-[38px] ${
+                    className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors min-h-[48px] ${
                       selected
                         ? 'bg-[#134E4A] text-white'
                         : 'bg-[#F8F6F1] text-[#1C1917] border border-[#E5E0D8] hover:border-[#E09F3E]'

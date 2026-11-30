@@ -33,6 +33,8 @@ export default function ConsequenceFeedback({
 }) {
   const style = OUTCOME_STYLES[option.outcomeType] || OUTCOME_STYLES.caution;
   const Icon = style.icon;
+  const creditDelta = option.creditDelta ?? option.creditScoreDelta ?? 0;
+  const explanationText = option.explanation || option.takeaway || '';
 
   return (
     <div
@@ -63,13 +65,13 @@ export default function ConsequenceFeedback({
               Debt +{formatRupees(option.creditDebtDelta)}
             </span>
           )}
-          {option.creditScoreDelta !== 0 && (
+          {creditDelta !== 0 && (
             <span
               className={`px-2 py-0.5 rounded bg-white border border-[#E5E0D8] ${
-                option.creditScoreDelta > 0 ? 'text-[#134E4A]' : 'text-[#B43E1B]'
+                creditDelta > 0 ? 'text-[#134E4A]' : 'text-[#B43E1B]'
               }`}
             >
-              Credit {formatDelta(option.creditScoreDelta)}
+              Credit {formatDelta(creditDelta)}
             </span>
           )}
           {option.safetyDelta !== 0 && (
@@ -85,7 +87,7 @@ export default function ConsequenceFeedback({
       </div>
 
       <p className="text-sm sm:text-[15px] leading-relaxed text-[#1C1917] font-medium">
-        <JargonText text={option.takeaway} />
+        <JargonText text={explanationText} />
       </p>
 
       <div className="mt-4 flex justify-end">

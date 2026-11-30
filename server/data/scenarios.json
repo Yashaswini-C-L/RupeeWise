@@ -7,8 +7,8 @@
       "title": "Weekend Trip vs. Hostel Dues",
       "notificationApp": "WhatsApp • Hostel Wing Group",
       "notificationTime": "Day 3 • 7:45 PM",
-      "prompt": "Your hostel wing is leaving for an unplanned ₹4,000 weekend hill-station trip tomorrow morning. Your monthly mess & Wi-Fi dues of ₹4,500 are locked in next week.",
-      "contextHint": "Using the [[50-30-20 Rule]] protects essentials before wants.",
+      "description": "Your hostel wing is leaving for an unplanned ₹4,000 weekend hill-station trip tomorrow morning. Your monthly mess & Wi-Fi dues of ₹4,500 are locked in next week.",
+      "contextHint": "Follow the 50-30-20 budget split so your [[Emergency Fund]] and fixed bills stay protected.",
       "options": [
         {
           "id": "go-cash",
@@ -16,13 +16,13 @@
           "sublabel": "YOLO—you will figure out mess dues later",
           "walletDelta": -4000,
           "creditDebtDelta": 0,
-          "creditScoreDelta": -10,
+          "creditDelta": -10,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Spending ₹4,000 upfront leaves you short for fixed mess bills later this month. Under the [[50-30-20 Rule]], essentials must be ring-fenced before spontaneous wants."
+          "explanation": "Spending ₹4,000 upfront leaves you short for fixed mess bills and wipes out your [[Emergency Fund]]. Under the 50-30-20 split, essentials must be ring-fenced before spontaneous wants."
         },
         {
           "id": "go-card",
@@ -30,13 +30,13 @@
           "sublabel": "Keep cash in your pocket for now",
           "walletDelta": 0,
           "creditDebtDelta": 4000,
-          "creditScoreDelta": -20,
+          "creditDelta": -20,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Charging discretionary travel raises your [[CIBIL Utilization]] above 26% before regular bills even arrive. Borrowing for lifestyle wants turns one weekend into next month's debt headache."
+          "explanation": "Charging discretionary travel raises your [[CIBIL Utilization]] above 26% before regular bills even arrive. Borrowing for lifestyle wants turns one weekend into next month's debt headache."
         },
         {
           "id": "budget-hangout",
@@ -44,13 +44,13 @@
           "sublabel": "Protect fixed bills using the 50-30-20 split",
           "walletDelta": -750,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 10,
+          "creditDelta": 10,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Smart move—capping weekend fun at ₹750 keeps your fixed mess and Wi-Fi money untouched. Following the [[50-30-20 Rule]] gives you guilt-free leisure without mid-month panic."
+          "explanation": "Smart move—capping weekend fun at ₹750 keeps your fixed mess money and [[Emergency Fund]] intact. Following the 50-30-20 split gives you guilt-free leisure without mid-month panic."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "title": "The 'Receive Money' UPI QR Trap",
       "notificationApp": "OLX / Campus Buy-Sell Chat",
       "notificationTime": "Day 8 • 1:15 PM",
-      "prompt": "A buyer wants your old engineering textbook for ₹3,500. They send a QR code on chat saying: 'Scan this and enter your UPI PIN to receive ₹3,500 instantly.'",
+      "description": "A buyer wants your old engineering textbook for ₹3,500. They send a QR code on chat saying: 'Scan this and enter your UPI PIN to receive ₹3,500 instantly.'",
       "contextHint": "Remember how a [[UPI Collect Request]] actually works.",
       "options": [
         {
@@ -70,13 +70,13 @@
           "sublabel": "They seem eager to pay immediately",
           "walletDelta": -3500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -60,
           "monthlySipDelta": 0,
           "scamFallen": true,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Ouch—that was a fake [[UPI Collect Request]] that debited ₹3,500 instead of crediting it! Your UPI PIN is strictly for sending money out, never for receiving funds."
+          "explanation": "Ouch—that was a fake [[UPI Collect Request]] that debited ₹3,500 instead of crediting it! Your UPI PIN is strictly for sending money out, never for receiving funds."
         },
         {
           "id": "decline-qr",
@@ -84,13 +84,13 @@
           "sublabel": "Never enter a PIN to receive money",
           "walletDelta": 0,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Zero rupees lost! Genuine buyers transfer directly to your UPI ID or phone number without triggering a [[UPI Collect Request]] or asking for your PIN."
+          "explanation": "Zero rupees lost! Genuine buyers transfer directly to your UPI ID or phone number without triggering a [[UPI Collect Request]] or asking for your PIN."
         },
         {
           "id": "approve-test-link",
@@ -98,13 +98,13 @@
           "sublabel": "Double-check with a tiny transaction first",
           "walletDelta": -3500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -50,
           "monthlySipDelta": 0,
           "scamFallen": true,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Scammers often send ₹1 first to earn trust before pushing a malicious [[UPI Collect Request]] for ₹3,500. Any link or QR demanding your PIN to 'receive' cash is fraud."
+          "explanation": "Scammers often send ₹1 first to earn trust before pushing a malicious [[UPI Collect Request]] for ₹3,500. Any link or QR demanding your PIN to 'receive' cash is fraud."
         }
       ]
     },
@@ -115,7 +115,7 @@
       "title": "₹4,500 Credit Card Statement Due",
       "notificationApp": "Bank SMS • Card Statement",
       "notificationTime": "Day 14 • 9:00 AM",
-      "prompt": "Your starter credit card bill for ₹4,500 (textbooks, mess recharge & utilities) is due today. The app highlights a friendly 'Pay Minimum Due: ₹300' button.",
+      "description": "Your starter credit card bill for ₹4,500 (textbooks, mess recharge & utilities) is due today. The app highlights a friendly 'Pay Minimum Due: ₹300' button.",
       "contextHint": "Check [[Minimum Due]], [[APR]], and [[CIBIL Utilization]] before tapping.",
       "options": [
         {
@@ -124,13 +124,13 @@
           "sublabel": "Preserve cash for the rest of the month",
           "walletDelta": -300,
           "creditDebtDelta": 4200,
-          "creditScoreDelta": -45,
+          "creditDelta": -45,
           "safetyDelta": -10,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "risk",
-          "takeaway": "You fell into the [[Minimum Due]] trap: the remaining ₹4,200 now attracts ~42% [[APR]] (3.5%/month) immediately on new and old purchases. High revolving balances also drag down your credit score."
+          "explanation": "You fell into the [[Minimum Due]] trap: the remaining ₹4,200 now attracts ~42% [[APR]] (3.5%/month) immediately on new and old purchases. High revolving balances also drag down your credit score."
         },
         {
           "id": "pay-partial",
@@ -138,13 +138,13 @@
           "sublabel": "Clear roughly half and roll the rest",
           "walletDelta": -2000,
           "creditDebtDelta": 2500,
-          "creditScoreDelta": -20,
+          "creditDelta": -20,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "caution",
-          "takeaway": "Even a partial payment cancels your interest-free grace period, leaving ₹2,500 compounding at ~42% [[APR]]. Keeping unpaid balances elevated also strains your [[CIBIL Utilization]]."
+          "explanation": "Even a partial payment cancels your interest-free grace period, leaving ₹2,500 compounding at ~42% [[APR]]. Keeping unpaid balances elevated also strains your [[CIBIL Utilization]]."
         },
         {
           "id": "pay-full",
@@ -152,13 +152,13 @@
           "sublabel": "Zero interest charged & clean credit record",
           "walletDelta": -4500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 25,
+          "creditDelta": 25,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Textbook discipline—paying the full ₹4,500 avoids 42% [[APR]] interest completely and boosts your credit score. Keeping [[CIBIL Utilization]] low and clearing bills in full unlocks better future credit terms."
+          "explanation": "Textbook discipline—paying the full ₹4,500 avoids 42% [[APR]] interest completely and boosts your credit score. Keeping [[CIBIL Utilization]] low and clearing bills in full unlocks better future credit terms."
         }
       ]
     },
@@ -169,36 +169,36 @@
       "title": "₹2,500 Surplus Meets Payday Temptation",
       "notificationApp": "Banking App • Smart Savings",
       "notificationTime": "Day 21 • 6:30 PM",
-      "prompt": "You spot ₹2,500 sitting in your account with major bills cleared. An e-commerce flash sale offers sneakers & late-night snacks, while your bank suggests an automated ₹2,500 RD / Index SIP.",
-      "contextHint": "Compare idle spending vs. long-term [[Compounding]] via an [[Index SIP]].",
+      "description": "You spot ₹2,500 sitting in your account with major bills cleared. An e-commerce flash sale offers sneakers & late-night snacks, while your bank suggests an automated ₹2,500 RD or Index SIP.",
+      "contextHint": "Compare idle spending vs. long-term [[Compounding]] via an [[RD]] or [[SIP]].",
       "options": [
         {
           "id": "start-sip",
-          "label": "Automate a ₹2,500/month RD / Index SIP",
+          "label": "Automate a ₹2,500/month RD or Index SIP",
           "sublabel": "Put compounding to work at ~10% p.a.",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 10,
+          "creditDelta": 10,
           "safetyDelta": 5,
           "monthlySipDelta": 2500,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "By starting an automated [[Index SIP]] of ₹2,500/month, [[Compounding]] turns small student surpluses into ₹31,700+ within a single year. Consistent habits beat waiting for a big salary."
+          "explanation": "By automating ₹2,500/month in a [[SIP]] or bank [[RD]], [[Compounding]] turns small student surpluses into ₹31,600+ within a single year. Consistent habits beat waiting for a big salary."
         },
         {
           "id": "split-save",
-          "label": "Save ₹1,000 & spend ₹1,500 on treats",
+          "label": "Save ₹1,000 in an RD & spend ₹1,500 on treats",
           "sublabel": "Middle-ground approach for this month",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 0,
           "monthlySipDelta": 1000,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Starting with ₹1,000/month still builds the saving habit and earns [[Compounding]] returns over time. Over 12 months, though, ₹2,500/month builds 2.5× more wealth."
+          "explanation": "Starting with ₹1,000/month in an [[RD]] builds the saving habit and earns [[Compounding]] returns over time. Raising your monthly [[SIP]] to ₹2,500 builds 2.5× more wealth."
         },
         {
           "id": "spend-sale",
@@ -206,13 +206,13 @@
           "sublabel": "Enjoy the surplus while it lasts",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -5,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Impulse spending leaves zero recurring savings working for you and lets inflation quietly erode idle money. Missing early [[Compounding]] years is one of the costliest habits for young earners."
+          "explanation": "Impulse spending leaves zero recurring [[SIP]] or [[RD]] savings working for you and lets inflation quietly erode idle money. Missing early [[Compounding]] years is costly for young earners."
         }
       ]
     },
@@ -223,22 +223,22 @@
       "title": "Cracked Laptop Screen Before Exams",
       "notificationApp": "Campus Repair Desk • Quote",
       "notificationTime": "Day 27 • 11:10 AM",
-      "prompt": "Your laptop hinges snap 4 days before next month's allowance. The service center quotes ₹2,000 for an urgent fix so you don't miss project submissions.",
-      "contextHint": "An [[Emergency Buffer]] shields you from predatory instant loans.",
+      "description": "Your laptop hinges snap 4 days before next month's allowance. The service center quotes ₹2,000 for an urgent fix so you don't miss project submissions.",
+      "contextHint": "An [[Emergency Fund]] shields you from predatory instant loans.",
       "options": [
         {
           "id": "use-buffer",
-          "label": "Cover ₹2,000 from your cash buffer",
+          "label": "Cover ₹2,000 from your Emergency Fund",
           "sublabel": "Absorb the shock without high-interest borrowing",
           "walletDelta": -2000,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 5,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "An [[Emergency Buffer]] turns a genuine crisis into a minor inconvenience with ₹0 interest paid. Even if cash gets tight on Day 27, avoiding predatory loans keeps next month clean."
+          "explanation": "An [[Emergency Fund]] turns a genuine crisis into a minor inconvenience with ₹0 interest paid. Even if cash gets tight on Day 27, avoiding predatory loans keeps next month clean."
         },
         {
           "id": "instant-bnpl",
@@ -246,13 +246,13 @@
           "sublabel": "Quick ₹2,000 transfer with hidden fees & high APR",
           "walletDelta": 0,
           "creditDebtDelta": 2400,
-          "creditScoreDelta": -35,
+          "creditDelta": -35,
           "safetyDelta": -25,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "risk",
-          "takeaway": "Shady instant loan apps charge steep processing fees and sky-high [[APR]] while risking phone-contact privacy. Building a small [[Emergency Buffer]] protects both your wallet and peace of mind."
+          "explanation": "Shady instant loan apps charge steep processing fees and sky-high [[APR]] while risking phone-contact privacy. Building a small [[Emergency Fund]] protects both your wallet and peace of mind."
         },
         {
           "id": "card-repair",
@@ -260,13 +260,13 @@
           "sublabel": "Fix the laptop now and carry the balance",
           "walletDelta": 0,
           "creditDebtDelta": 2000,
-          "creditScoreDelta": -15,
+          "creditDelta": -15,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Using a regulated card beats shady loan apps, but without an [[Emergency Buffer]] this ₹2,000 adds to your debt load and pushes [[CIBIL Utilization]] higher."
+          "explanation": "Using a regulated card beats shady loan apps, but without an [[Emergency Fund]] this ₹2,000 adds to your debt load and pushes [[CIBIL Utilization]] higher."
         }
       ]
     }
@@ -279,8 +279,8 @@
       "title": "Team Retreat vs. PG Rent",
       "notificationApp": "Slack • #interns-social",
       "notificationTime": "Day 3 • 6:20 PM",
-      "prompt": "Fellow interns are booking a ₹4,000 weekend coastal villa right after first stipend credit. Your ₹9,500 PG rent & metro commute pass auto-debit next week.",
-      "contextHint": "Using the [[50-30-20 Rule]] protects essentials before wants.",
+      "description": "Fellow interns are booking a ₹4,000 weekend coastal villa right after first stipend credit. Your ₹9,500 PG rent & metro commute pass auto-debit next week.",
+      "contextHint": "Follow the 50-30-20 split to protect essentials and your [[Emergency Fund]].",
       "options": [
         {
           "id": "go-cash",
@@ -288,13 +288,13 @@
           "sublabel": "First stipend celebration—sort rent later",
           "walletDelta": -4000,
           "creditDebtDelta": 0,
-          "creditScoreDelta": -5,
+          "creditDelta": -5,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Spending ₹4,000 right away compresses your remaining budget before PG rent and commute costs clear. The [[50-30-20 Rule]] asks you to secure essentials first."
+          "explanation": "Spending ₹4,000 right away squeezes your remaining cash before PG rent clears and drains your [[Emergency Fund]]. The 50-30-20 rule asks you to secure essentials first."
         },
         {
           "id": "go-card",
@@ -302,13 +302,13 @@
           "sublabel": "Keep bank balance high until next payday",
           "walletDelta": 0,
           "creditDebtDelta": 4000,
-          "creditScoreDelta": -15,
+          "creditDelta": -15,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Deferring lifestyle spend onto credit raises your [[CIBIL Utilization]] early in the month. Treat credit cards like debit cards—only swipe if cash is already earmarked."
+          "explanation": "Deferring lifestyle spend onto credit raises your [[CIBIL Utilization]] early in the month. Treat credit cards like debit cards—only swipe if cash is already earmarked."
         },
         {
           "id": "budget-hangout",
@@ -316,13 +316,13 @@
           "sublabel": "Stay comfortably inside your 30% wants cap",
           "walletDelta": -750,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 10,
+          "creditDelta": 10,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "You bonded with the team for ₹750 while keeping PG rent and savings intact. Following the [[50-30-20 Rule]] keeps your first paycheck calm from Day 1 to Day 30."
+          "explanation": "You bonded with the team for ₹750 while keeping PG rent and your [[Emergency Fund]] intact. Staying inside the 50-30-20 split keeps your first paycheck calm all month."
         }
       ]
     },
@@ -333,7 +333,7 @@
       "title": "Security Deposit Refund QR Scam",
       "notificationApp": "WhatsApp • PG Broker Chat",
       "notificationTime": "Day 8 • 2:05 PM",
-      "prompt": "Someone posing as a furniture rental agent says they are refunding your ₹3,500 deposit—and sends a QR code asking you to 'Scan & enter UPI PIN to claim ₹3,500.'",
+      "description": "Someone posing as a furniture rental agent says they are refunding your ₹3,500 deposit—and sends a QR code asking you to 'Scan & enter UPI PIN to claim ₹3,500.'",
       "contextHint": "Understand how a [[UPI Collect Request]] works before scanning.",
       "options": [
         {
@@ -342,13 +342,13 @@
           "sublabel": "You want that ₹3,500 refund quickly",
           "walletDelta": -3500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -60,
           "monthlySipDelta": 0,
           "scamFallen": true,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Entering your PIN authorized a ₹3,500 debit through a disguised [[UPI Collect Request]]. Never scan a QR code or enter your UPI PIN to receive a refund."
+          "explanation": "Entering your PIN authorized a ₹3,500 debit through a disguised [[UPI Collect Request]]. Never scan a QR code or enter your UPI PIN to receive a refund."
         },
         {
           "id": "decline-qr",
@@ -356,13 +356,13 @@
           "sublabel": "Zero PIN required to receive funds",
           "walletDelta": 0,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Well spotted! Refunds never require scanning a QR or approving a [[UPI Collect Request]]. You protected ₹3,500 and kept your digital safety shield intact."
+          "explanation": "Well spotted! Refunds never require scanning a QR or approving a [[UPI Collect Request]]. You protected ₹3,500 and kept your digital safety shield intact."
         },
         {
           "id": "approve-test-link",
@@ -370,13 +370,13 @@
           "sublabel": "Seems verified once ₹1 arrives",
           "walletDelta": -3500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -50,
           "monthlySipDelta": 0,
           "scamFallen": true,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Fraudsters routinely credit ₹1 first to lower your guard, then trigger a ₹3,500 [[UPI Collect Request]]. Close the app whenever an incoming 'refund' asks for your PIN."
+          "explanation": "Fraudsters routinely credit ₹1 first to lower your guard, then trigger a ₹3,500 [[UPI Collect Request]]. Close the app whenever an incoming 'refund' asks for your PIN."
         }
       ]
     },
@@ -387,7 +387,7 @@
       "title": "₹4,500 Credit Card Statement Arrives",
       "notificationApp": "Bank Alert • Card Bill Ready",
       "notificationTime": "Day 14 • 10:15 AM",
-      "prompt": "Your ₹4,500 credit card bill (office commute, lunch & subscriptions) is generated. The payment screen highlights 'Minimum Due: ₹300' in bright green.",
+      "description": "Your ₹4,500 credit card bill (office commute, lunch & subscriptions) is generated. The payment screen highlights 'Minimum Due: ₹300' in bright green.",
       "contextHint": "Watch out for [[Minimum Due]], [[APR]], and [[CIBIL Utilization]].",
       "options": [
         {
@@ -396,13 +396,13 @@
           "sublabel": "Free up ₹4,200 cash in your account",
           "walletDelta": -300,
           "creditDebtDelta": 4200,
-          "creditScoreDelta": -45,
+          "creditDelta": -45,
           "safetyDelta": -10,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "risk",
-          "takeaway": "Paying only [[Minimum Due]] avoids a late fee, but the ₹4,200 balance triggers ~42% [[APR]] interest from Day 1. Revolving debt quietly eats future stipends and damages credit health."
+          "explanation": "Paying only [[Minimum Due]] avoids a late fee, but the ₹4,200 balance triggers ~42% [[APR]] interest from Day 1. Revolving debt quietly eats future stipends and damages credit health."
         },
         {
           "id": "pay-partial",
@@ -410,13 +410,13 @@
           "sublabel": "Clear nearly half this month",
           "walletDelta": -2000,
           "creditDebtDelta": 2500,
-          "creditScoreDelta": -20,
+          "creditDelta": -20,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "caution",
-          "takeaway": "Rolling ₹2,500 removes your interest-free window and charges ~42% [[APR]] on the unpaid balance. Keep [[CIBIL Utilization]] low and pay statements in full whenever cash allows."
+          "explanation": "Rolling ₹2,500 removes your interest-free window and charges ~42% [[APR]] on the unpaid balance. Keep [[CIBIL Utilization]] low and pay statements in full whenever cash allows."
         },
         {
           "id": "pay-full",
@@ -424,13 +424,13 @@
           "sublabel": "Pay ₹0 interest and build strong credit",
           "walletDelta": -4500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 25,
+          "creditDelta": 25,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Paying the full ₹4,500 captures a 0% interest grace period and boosts your credit score. Low [[CIBIL Utilization]] and on-time full payments build the foundation for future car or home loans."
+          "explanation": "Paying the full ₹4,500 captures a 0% interest grace period and boosts your credit score. Low [[CIBIL Utilization]] and on-time full payments build the foundation for future car or home loans."
         }
       ]
     },
@@ -441,36 +441,36 @@
       "title": "Automate ₹2,500 Surplus or Upgrade Lifestyle?",
       "notificationApp": "Wealth App • First Paycheck Check-in",
       "notificationTime": "Day 21 • 7:00 PM",
-      "prompt": "With ₹2,500 extra sitting untouched in your salary account, you can start a monthly ₹2,500 RD / Index SIP or upgrade gadgets & weekend dining.",
-      "contextHint": "Let [[Compounding]] work through an automated [[Index SIP]].",
+      "description": "With ₹2,500 extra sitting untouched in your salary account, you can start a monthly ₹2,500 RD or Index SIP, or upgrade gadgets & weekend dining.",
+      "contextHint": "Let [[Compounding]] work through an automated [[RD]] or [[SIP]].",
       "options": [
         {
           "id": "start-sip",
-          "label": "Start an automated ₹2,500/month Index SIP",
+          "label": "Start an automated ₹2,500/month RD or Index SIP",
           "sublabel": "Earn ~10% p.a. compounding over 12–60 months",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 10,
+          "creditDelta": 10,
           "safetyDelta": 5,
           "monthlySipDelta": 2500,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Automating a ₹2,500/month [[Index SIP]] locks in saving before lifestyle creep hits. Thanks to [[Compounding]], steady deposits outpace inflation and build real momentum."
+          "explanation": "Automating a ₹2,500/month [[SIP]] or [[RD]] locks in saving before lifestyle creep hits. Thanks to [[Compounding]], steady deposits outpace inflation and build real momentum."
         },
         {
           "id": "split-save",
-          "label": "Invest ₹1,000 & spend ₹1,500 on dining",
+          "label": "Save ₹1,000 in an RD & spend ₹1,500 on dining",
           "sublabel": "Start small this month",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 0,
           "monthlySipDelta": 1000,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Setting aside ₹1,000 gets [[Compounding]] started, which beats saving nothing. Raising that auto-debit to ₹2,500+ accelerates your 1-year net worth sharply."
+          "explanation": "Setting aside ₹1,000 in an [[RD]] gets [[Compounding]] started, which beats saving nothing. Raising that auto-debit to a ₹2,500+ [[SIP]] accelerates your 1-year net worth sharply."
         },
         {
           "id": "spend-sale",
@@ -478,13 +478,13 @@
           "sublabel": "You worked hard for this first stipend",
           "walletDelta": -2500,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 0,
+          "creditDelta": 0,
           "safetyDelta": -5,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "risk",
-          "takeaway": "Treating every leftover rupee as spending money leaves zero compounding engine running. Without an automated [[Index SIP]], inflation quietly shrinks idle purchasing power."
+          "explanation": "Treating every leftover rupee as spending money leaves zero [[SIP]] or [[RD]] compounding running. Without steady saving, inflation quietly shrinks idle purchasing power."
         }
       ]
     },
@@ -495,22 +495,22 @@
       "title": "Shattered Phone Display Before Payday",
       "notificationApp": "Authorized Service Center • Estimate",
       "notificationTime": "Day 27 • 4:40 PM",
-      "prompt": "Your phone slips on the metro stairs—repair costs ₹2,000 right now so your work 2FA & UPI keep running until next month's stipend arrives.",
-      "contextHint": "Check how an [[Emergency Buffer]] handles surprise shocks.",
+      "description": "Your phone slips on the metro stairs—repair costs ₹2,000 right now so your work 2FA & UPI keep running until next month's stipend arrives.",
+      "contextHint": "Check how an [[Emergency Fund]] handles surprise shocks.",
       "options": [
         {
           "id": "use-buffer",
-          "label": "Pay ₹2,000 from your emergency cash buffer",
+          "label": "Pay ₹2,000 from your Emergency Fund",
           "sublabel": "Stay debt-free through month-end",
           "walletDelta": -2000,
           "creditDebtDelta": 0,
-          "creditScoreDelta": 5,
+          "creditDelta": 5,
           "safetyDelta": 5,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "smart",
-          "takeaway": "Keeping an [[Emergency Buffer]] lets you handle ₹2,000 shocks instantly with zero interest and zero credit damage. That buffer is the quiet backbone of financial calm."
+          "explanation": "Keeping an [[Emergency Fund]] lets you handle ₹2,000 shocks instantly with zero interest and zero credit damage. That buffer is the quiet backbone of financial calm."
         },
         {
           "id": "instant-bnpl",
@@ -518,13 +518,13 @@
           "sublabel": "Avoid dipping into cash, pay fees later",
           "walletDelta": 0,
           "creditDebtDelta": 2400,
-          "creditScoreDelta": -35,
+          "creditDelta": -35,
           "safetyDelta": -25,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": true,
           "outcomeType": "risk",
-          "takeaway": "Instant loan apps often bundle steep processing fees into 40%+ effective [[APR]] and intrusive permissions. A dedicated [[Emergency Buffer]] keeps you out of payday loan spirals."
+          "explanation": "Instant loan apps often bundle steep processing fees into 40%+ effective [[APR]] and intrusive permissions. A dedicated [[Emergency Fund]] keeps you out of payday loan spirals."
         },
         {
           "id": "card-repair",
@@ -532,13 +532,13 @@
           "sublabel": "Defer the bill to next month's cycle",
           "walletDelta": 0,
           "creditDebtDelta": 2000,
-          "creditScoreDelta": -15,
+          "creditDelta": -15,
           "safetyDelta": 0,
           "monthlySipDelta": 0,
           "scamFallen": false,
           "minimumDueTrap": false,
           "outcomeType": "caution",
-          "takeaway": "Putting emergencies on a credit card adds to your outstanding balance and pushes [[CIBIL Utilization]] higher. An [[Emergency Buffer]] ensures surprises don't turn into revolving debt."
+          "explanation": "Putting emergencies on a credit card adds to your outstanding balance and pushes [[CIBIL Utilization]] higher. An [[Emergency Fund]] ensures surprises don't turn into revolving debt."
         }
       ]
     }

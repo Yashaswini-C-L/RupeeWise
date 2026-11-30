@@ -100,34 +100,34 @@ export const JARGON_TERMS = [
       'A snowball rolling downhill: each turn picks up more snow on top of the snow already stuck to it.',
   },
   {
-    id: '50-30-20-rule',
-    term: '50-30-20 Rule',
-    aliases: ['50-30-20', '50-30-20 rule'],
-    category: 'Budgeting',
+    id: 'emergency-fund',
+    term: 'Emergency Fund',
+    aliases: ['emergency fund', 'emergency buffer'],
+    category: 'Resilience',
     definition:
-      'A simple budget split: 50% for essentials like rent and food, 30% for wants, and 20% for savings.',
+      'Cash kept solely for sudden crises like phone repairs or medical bills so you never need high-interest loans.',
     analogy:
-      'Dividing your lunch plate before eating so dessert never crowds out your main meal.',
+      'Carrying a spare umbrella in your backpack—boring on sunny days, priceless when a sudden storm hits.',
   },
   {
-    id: 'index-sip',
-    term: 'Index SIP',
-    aliases: ['index sip', 'rd/index sip', 'sip'],
+    id: 'sip',
+    term: 'SIP',
+    aliases: ['sip', 'index sip', 'rd/index sip'],
     category: 'Savings',
     definition:
-      'Systematic Investment Plan: automating a fixed monthly amount into a low-cost market index fund to build steady wealth.',
+      'Systematic Investment Plan: automating a fixed monthly amount into an index or mutual fund to build steady wealth.',
     analogy:
       'Setting an automatic alarm that moves ₹2,500 into your future jar before you can spend it on snacks.',
   },
   {
-    id: 'emergency-buffer',
-    term: 'Emergency Buffer',
-    aliases: ['emergency buffer', 'emergency fund'],
-    category: 'Resilience',
+    id: 'rd',
+    term: 'RD',
+    aliases: ['rd', 'recurring deposit'],
+    category: 'Savings',
     definition:
-      'Cash set aside solely for surprise crises like phone repairs or medical bills so you avoid high-interest debt.',
+      'Recurring Deposit: a bank account where you deposit a fixed monthly amount for guaranteed, steady interest with minimal risk.',
     analogy:
-      'Carrying a spare umbrella in your backpack—boring on sunny days, priceless when a sudden storm hits.',
+      'A locked piggy bank at your bank that pays you a fixed reward for feeding it every month.',
   },
 ];
 

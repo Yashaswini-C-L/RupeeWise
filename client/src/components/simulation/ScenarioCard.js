@@ -40,7 +40,7 @@ export default function ScenarioCard({
       {/* Scenario Prompt & Interactive Choices */}
       <div className="p-4 sm:p-6">
         <p className="text-base sm:text-[17px] leading-relaxed text-[#1C1917] font-medium">
-          <JargonText text={scenario.prompt} />
+          <JargonText text={scenario.description || scenario.prompt} />
         </p>
 
         {scenario.contextHint && (

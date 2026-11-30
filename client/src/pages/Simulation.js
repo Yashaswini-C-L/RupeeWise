@@ -48,7 +48,7 @@ export default function Simulation() {
                   key={item.id}
                   type="button"
                   onClick={() => startNewSimulation(item.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[40px] ${
+                  className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[48px] ${
                     active
                       ? 'bg-[#134E4A] text-white'
                       : 'bg-white border border-[#E5E0D8] text-[#57534E] hover:text-[#1C1917]'
@@ -70,7 +70,7 @@ export default function Simulation() {
           <button
             type="button"
             onClick={() => startNewSimulation(personaId)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E5E0D8] text-xs sm:text-sm font-semibold text-[#1C1917] hover:border-[#134E4A] min-h-[40px]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E0D8] text-xs sm:text-sm font-semibold text-[#1C1917] hover:border-[#134E4A] min-h-[48px]"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Restart Month</span>
@@ -107,7 +107,7 @@ export default function Simulation() {
           </div>
 
           {/* Right 40% (5 cols): Persistent Financial Health & Quick Jargon Panel */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-40">
+          <aside className="lg:col-span-5 lg:sticky lg:top-44">
             <HealthGauge />
           </aside>
         </div>
