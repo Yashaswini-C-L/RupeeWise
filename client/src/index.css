@@ -2,13 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --rw-bg-canvas: #f8f6f1;
+  --rw-surface-card: #ffffff;
+  --rw-brand-primary: #134e4a;
+  --rw-brand-primary-hover: #0f3d39;
+  --rw-brand-primary-tint: #ebf5f3;
+  --rw-accent-risk: #d95d39;
+  --rw-accent-risk-dark: #b43e1b;
+  --rw-accent-risk-tint: #fef2ee;
+  --rw-accent-highlight: #e09f3e;
+  --rw-accent-highlight-dark: #925e12;
+  --rw-accent-highlight-tint: #fef8ec;
+  --rw-text-primary: #1c1917;
+  --rw-text-secondary: #57534e;
+  --rw-border-warm: #e5e0d8;
+}
+
 @layer base {
   html,
   body {
-    background-color: #f8f6f1;
-    color: #1c1917;
+    background-color: var(--rw-bg-canvas);
+    color: var(--rw-text-primary);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+}
+
+@layer components {
+  .rw-page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10;
+  }
+
+  .rw-card {
+    background-color: var(--rw-surface-card);
+    border: 1px solid var(--rw-border-warm);
+    box-shadow: 0 8px 28px -8px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
+    @apply rounded-2xl sm:rounded-3xl;
+  }
+
+  .rw-card-muted {
+    background-color: var(--rw-bg-canvas);
+    border: 1px solid var(--rw-border-warm);
+    @apply rounded-2xl;
+  }
+
+  .rw-heading-xl {
+    @apply font-display font-bold text-3xl sm:text-5xl text-[#1C1917] leading-[1.12] tracking-tight;
+  }
+
+  .rw-heading-lg {
+    @apply font-display font-bold text-2xl sm:text-3xl text-[#1C1917] leading-tight;
+  }
+
+  .rw-heading-md {
+    @apply font-display font-bold text-lg sm:text-xl text-[#1C1917];
+  }
+
+  .rw-eyebrow {
+    @apply text-xs font-bold uppercase tracking-wider text-[#57534E];
+  }
+
+  .rw-body-muted {
+    @apply text-sm sm:text-base text-[#57534E] leading-relaxed;
+  }
+
+  .rw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#134E4A] hover:bg-[#0F3D39] text-white font-semibold text-sm sm:text-base transition-colors shadow-sm disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#134E4A] focus-visible:ring-offset-2;
+  }
+
+  .rw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-white border border-[#E5E0D8] hover:border-[#134E4A] text-[#1C1917] font-semibold text-sm sm:text-base transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#134E4A] focus-visible:ring-offset-2;
+  }
+
+  .rw-btn-highlight {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-xl bg-[#FEF8EC] border border-[#E09F3E]/60 hover:bg-[#E09F3E]/25 text-[#1C1917] font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E09F3E] focus-visible:ring-offset-2;
+  }
+
+  .rw-btn-risk {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#D95D39] hover:bg-[#B43E1B] text-white font-semibold text-sm sm:text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39] focus-visible:ring-offset-2;
+  }
+
+  .rw-badge-primary {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF5F3] border border-[#134E4A]/20 text-[#134E4A] text-xs font-bold;
+  }
+
+  .rw-badge-highlight {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF8EC] border border-[#E09F3E]/45 text-[#925E12] text-xs font-bold;
+  }
+
+  .rw-badge-risk {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF2EE] border border-[#D95D39]/30 text-[#B43E1B] text-xs font-bold;
+  }
+
+  .rw-badge-neutral {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F6F1] border border-[#E5E0D8] text-[#57534E] text-xs font-semibold;
   }
 }
 
@@ -17,8 +105,8 @@
 }
 
 .passbook-surface {
-  background-color: #ffffff;
-  border: 1px solid #e5e0d8;
+  background-color: var(--rw-surface-card);
+  border: 1px solid var(--rw-border-warm);
   box-shadow: 0 8px 28px -8px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
 }
 

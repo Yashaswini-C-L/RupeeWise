@@ -14,13 +14,13 @@ export default function App() {
   return (
     <GameProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-[#F8F6F1] text-[#1C1917]">
+        <div className="min-h-screen flex flex-col bg-[#F8F6F1] text-[#1C1917] overflow-x-clip">
           <Navbar />
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/simulation" element={<Simulation />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/simulation" element={<Simulation />} />
               <Route path="/sandbox" element={<Sandbox />} />
               <Route path="/results" element={<Results />} />
               <Route path="*" element={<Navigate to="/" replace />} />
