@@ -7,7 +7,7 @@ import HealthGauge from '../components/dashboard/HealthGauge.js';
 import DecisionLedger from '../components/dashboard/DecisionLedger.js';
 
 export default function Dashboard() {
-  const { persona, decisionHistory, isCompleted, yearProjection } = useGame();
+  const { personaDetails, decisionHistory, isCompleted, yearProjection } = useGame();
 
   return (
     <div>
@@ -20,7 +20,7 @@ export default function Dashboard() {
               Personal Passbook Overview
             </p>
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#1C1917]">
-              {persona.name} — Monthly Ledger
+              {personaDetails.name} — Monthly Ledger
             </h1>
           </div>
 

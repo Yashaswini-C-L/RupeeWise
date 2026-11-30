@@ -6,7 +6,8 @@ import { formatRupees } from '../../utils/formatCurrency.js';
 
 export default function HealthGauge() {
   const {
-    persona,
+    personaDetails,
+    creditLimit,
     wallet,
     creditDebt,
     creditScore,
@@ -15,7 +16,10 @@ export default function HealthGauge() {
     openJargon,
   } = useGame();
 
-  const utilization = Math.min(100, Math.round((creditDebt / persona.creditLimit) * 100));
+  const effectiveLimit = creditLimit || personaDetails.creditLimit;
+  const utilization = effectiveLimit
+    ? Math.min(100, Math.round((creditDebt / effectiveLimit) * 100))
+    : 0;
 
   return (
     <div className="space-y-4">
@@ -25,10 +29,12 @@ export default function HealthGauge() {
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
               Passbook Health Panel
             </p>
-            <h3 className="font-display font-bold text-lg text-[#1C1917]">{persona.name}</h3>
+            <h3 className="font-display font-bold text-lg text-[#1C1917]">
+              {personaDetails.name}
+            </h3>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-[#EBF5F3] text-[#134E4A] font-mono text-xs font-bold">
-            {persona.badge}
+            {personaDetails.badge}
           </span>
         </div>
 
@@ -61,7 +67,7 @@ export default function HealthGauge() {
               Credit Limit Used ({utilization}%)
             </span>
             <span className="font-mono text-[#57534E] tabular-nums">
-              {formatRupees(creditDebt)} / {formatRupees(persona.creditLimit)}
+              {formatRupees(creditDebt)} / {formatRupees(effectiveLimit)}
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-[#E5E0D8] overflow-hidden">

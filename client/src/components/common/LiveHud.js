@@ -23,7 +23,7 @@ function DeltaBadge({ value, isCurrency = false, suffix = '' }) {
 }
 
 export default function LiveHud({ sticky = false }) {
-  const { persona, wallet, creditScore, safetyScore, creditDebt, lastDeltas } = useGame();
+  const { personaDetails, wallet, creditScore, safetyScore, creditDebt, lastDeltas } = useGame();
 
   const animatedWallet = useAnimatedNumber(wallet);
   const animatedCredit = useAnimatedNumber(creditScore);
@@ -61,7 +61,7 @@ export default function LiveHud({ sticky = false }) {
                 {formatRupees(animatedWallet)}
               </span>
               <span className="hidden lg:inline text-[11px] text-[#57534E]">
-                / {formatRupees(persona.startingWallet)}
+                / {formatRupees(personaDetails.startingWallet)}
               </span>
             </div>
             {creditDebt > 0 && (
