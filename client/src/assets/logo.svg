@@ -1,0 +1,6 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RupeeWise emblem">
+  <rect width="40" height="40" rx="10" fill="#134E4A"/>
+  <rect x="3" y="3" width="34" height="34" rx="8" stroke="#E09F3E" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M13 12H27M13 17H27M13 12H19.5C22.2614 12 24.5 14.2386 24.5 17C24.5 19.7614 22.2614 22 19.5 22H14.5L24.5 29" stroke="#F8F6F1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="28" r="3" fill="#E09F3E"/>
+</svg>

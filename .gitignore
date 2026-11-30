@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production builds
+client/dist/
+client/build/
+
+# Environment & Firebase credentials
+.env
+.env.local
+client/.env
+client/.env.local
+server/.env
+server/.env.local
+**/serviceAccountKey.json
+**/*firebase-adminsdk*.json
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.firebase/
